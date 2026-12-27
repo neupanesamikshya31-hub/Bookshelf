@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | BookShelf</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="/" class="logo">BookShelf<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/signup">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="signup-container">
+
+        <div class="signup-card">
+            <h1>Welcome Back!</h1>
+            <p>Your next story is waiting for you.</p>
+
+            <form action="/login" method="POST">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p class="login-link">
+                Don't have an account?
+                <a href="/signup">Sign Up</a>
+            </p>
+        </div>
+
+    </main>
+
+</body>
+</html>

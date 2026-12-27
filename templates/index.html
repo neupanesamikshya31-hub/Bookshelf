@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookShelf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="/" class="logo">BookShelf<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/login">Login</a>
+                <a href="/signup" class="signup-btn">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="landing">
+        <section class="welcome">
+            <h1>
+                Every heart has a story.
+                <span>Find yours.</span>
+            </h1>
+
+            <p>
+                Find comfort in words, escape into stories,
+                and discover your next favourite read.
+            </p>
+
+            <a href="/signup" class="start-btn">Begin your journey</a>
+        </section>
+
+        <div class="display-shelf">
+            {% for isbn in ["9780141439518", "9780062315007", "9780525559474",
+                            "9780156012195", "9780547928227", "9780743273565"] %}
+            <img src="https://covers.openlibrary.org/b/isbn/{{ isbn }}-L.jpg?default=false"
+                 alt="Book cover">
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer>
+        <p>BookShelf — Made for the love of stories.</p>
+    </footer>
+
+</body>
+</html>

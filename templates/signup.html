@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | BookShelf</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="/" class="logo">BookShelf<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-box">
+
+            <div class="auth-side">
+                <h2>Your own little library.</h2>
+                <p>Save books, track your pages and come back anytime.</p>
+
+                <div class="auth-shelf">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg" alt="The Alchemist">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg" alt="Pride and Prejudice">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780525559474-L.jpg" alt="The Midnight Library">
+                </div>
+            </div>
+
+            <div class="auth-form">
+                <h1>Create your account</h1>
+                <p>Every story begins somewhere.</p>
+
+                <form action="/signup" method="POST">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your name" autocomplete="name" required>
+
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="example@gmail.com" autocomplete="email" required>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="At least 8 characters" autocomplete="new-password"
+                           minlength="8" required>
+
+                    <button type="submit">Create Account</button>
+
+</form>
