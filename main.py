@@ -4,11 +4,12 @@ from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
 from starlette.requests import Request
+from starlette.middleware.sessions import SessionMiddleware
 from sqlalchemy.orm import Session
 from passlib.context import CryptContext
 
 from database import engine, Base, SessionLocal
-from models import User
+from models import User, Book
 
 
 # Create database tables
@@ -31,6 +32,12 @@ def get_db():
 # FastAPI application
 app = FastAPI()
 
+# Session middleware
+app.add_middleware(
+    SessionMiddleware,
+    secret_key="replace-this-with-a-long-random-secret-key"
+)
+
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 templates = Jinja2Templates(directory="templates")
@@ -47,10 +54,23 @@ def home(request: Request):
 
 # Dashboard page
 @app.get("/dashboard")
-def dashboard(request: Request):
+def dashboard(request: Request, db: Session = Depends(get_db)):
+
+    user_id = request.session.get("user_id")
+
+    if not user_id:
+        return RedirectResponse(url="/login", status_code=303)
+
+    user = db.query(User).filter(User.id == user_id).first()
+
+    if not user:
+        request.session.clear()
+        return RedirectResponse(url="/login", status_code=303)
+
     return templates.TemplateResponse(
         request=request,
-        name="dashboard.html"
+        name="dashboard.html",
+        context={"user": user}
     )
 
 
@@ -75,13 +95,13 @@ def login(request: Request):
 # Create new user
 @app.post("/signup")
 def create_user(
+    request: Request,
     name: str = Form(...),
     email: str = Form(...),
     password: str = Form(...),
     db: Session = Depends(get_db)
 ):
 
-    # Check if email already exists
     existing_user = db.query(User).filter(User.email == email).first()
 
     if existing_user:
@@ -90,10 +110,8 @@ def create_user(
             detail="Email already registered!"
         )
 
-    # Hash password
     hashed_password = pwd_context.hash(password)
 
-    # Create new user
     new_user = User(
         name=name,
         email=email,
@@ -102,8 +120,11 @@ def create_user(
 
     db.add(new_user)
     db.commit()
+    db.refresh(new_user)
 
-    # Redirect to dashboard
+    # Remember the logged-in user
+    request.session["user_id"] = new_user.id
+
     return RedirectResponse(
         url="/dashboard",
         status_code=303
@@ -113,23 +134,36 @@ def create_user(
 # Login existing user
 @app.post("/login")
 def login_user(
+    request: Request,
     email: str = Form(...),
     password: str = Form(...),
     db: Session = Depends(get_db)
 ):
 
-    # Find user by email
     user = db.query(User).filter(User.email == email).first()
 
-    # Check email and password
     if not user or not pwd_context.verify(password, user.password):
         raise HTTPException(
             status_code=400,
             detail="Invalid email or password!"
         )
 
-    # Redirect to dashboard
+    # Remember the logged-in user
+    request.session["user_id"] = user.id
+
     return RedirectResponse(
         url="/dashboard",
+        status_code=303
+    )
+
+
+# Logout
+@app.post("/logout")
+def logout(request: Request):
+
+    request.session.clear()
+
+    return RedirectResponse(
+        url="/",
         status_code=303
     )

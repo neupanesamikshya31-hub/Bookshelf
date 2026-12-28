@@ -14,47 +14,50 @@
         <nav class="navbar">
             <a href="/" class="logo">BookShelf<span>.</span></a>
 
-            <div class="nav-links">
-                <a href="/">Home</a>
-                <a href="/signup">Sign Up</a>
-            </div>
+          
         </nav>
     </header>
 
-    <main class="signup-container">
+    <main class="auth-page">
 
-        <div class="signup-card">
-            <h1>Welcome Back!</h1>
-            <p>Your next story is waiting for you.</p>
+        <div class="auth-box auth-single">
 
-            <form action="/login" method="POST">
+            <div class="auth-form">
 
-                <label for="email">Email Address</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    required
-                >
+                <h1>Welcome Back!</h1>
+                <p>Your next story is waiting for you.</p>
 
-                <label for="password">Password</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Enter your password"
-                    required
-                >
+                <form action="/login" method="POST">
 
-                <button type="submit">Login</button>
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
 
-            </form>
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
 
-            <p class="login-link">
-                Don't have an account?
-                <a href="/signup">Sign Up</a>
-            </p>
+                    <button type="submit">Login</button>
+
+                </form>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="/signup">Sign Up</a>
+                </p>
+
+            </div>
+
         </div>
 
     </main>

@@ -1,13 +1,22 @@
 
 from sqlalchemy import create_engine
+from sqlalchemy.engine import URL
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
-DATABASE_URL = "sqlite:///./bookshelf.db"
-
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False}
+connection_string = (
+    "DRIVER={ODBC Driver 18 for SQL Server};"
+    "SERVER=(localdb)\\MSSQLLocalDB;"
+    "DATABASE=BookShelfDB;"
+    "Trusted_Connection=yes;"
+    "TrustServerCertificate=yes;"
 )
+
+connection_url = URL.create(
+    "mssql+pyodbc",
+    query={"odbc_connect": connection_string}
+)
+
+engine = create_engine(connection_url)
 
 SessionLocal = sessionmaker(
     autocommit=False,
